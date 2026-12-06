@@ -33,7 +33,7 @@ public class StateMachine
         
         currentState?.Exit();
         currentState=stateDic[typeof(T)];
-        currentState.Enter();
+        currentState?.Enter();
     }
 
     public void Update()
@@ -55,12 +55,12 @@ public class StateMachine
     {
         if (newState == null || newState == CurrentState) return;
         
-        CurrentState?.Exit();
-        CurrentState = newState;
-        CurrentState.Enter();
+        CurrentState?.Exit();       //状态不为空，执行退出逻辑
+        CurrentState = newState;    //替换新状态
+        CurrentState?.Enter();       //新状态不为空，则执行进入逻辑
     }
 
-    public void Update()
+    public void Update()    //每帧更新状态
     {
         CurrentState?.Execute();
     }
