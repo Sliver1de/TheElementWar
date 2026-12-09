@@ -1,3 +1,5 @@
+using System;
+using Unity.VisualScripting.Dependencies.NCalc;
 using UnityEngine;
 
 public class PlayerControl : MonoBehaviour
@@ -7,6 +9,10 @@ public class PlayerControl : MonoBehaviour
     [SerializeField] private StateMachine _stateMachine;
     
     [SerializeField] private CCMovement _ccMovement;
+    
+    [SerializeField] private PlayerIdleState _idleState;
+    
+    [SerializeField] private PlayerMoveState _moveState;
     
     public Vector3 MoveInput { get; private set; }
     
@@ -20,6 +26,13 @@ public class PlayerControl : MonoBehaviour
     {
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
+    }
+
+    private void Awake()
+    {
+        _stateMachine = new StateMachine();
+        _idleState = new PlayerIdleState(this, _stateMachine);
+        _moveState = new PlayerMoveState(this, _stateMachine);
     }
 
     private void Update()
@@ -51,4 +64,8 @@ public class PlayerControl : MonoBehaviour
 
         AttackInput = Input.GetMouseButtonDown(0);
     }
+
+    // public IState IdleState()
+    // {
+    // }
 }
