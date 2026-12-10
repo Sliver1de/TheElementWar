@@ -1,5 +1,3 @@
-using System;
-using Unity.VisualScripting.Dependencies.NCalc;
 using UnityEngine;
 
 public class PlayerControl : MonoBehaviour
@@ -10,9 +8,9 @@ public class PlayerControl : MonoBehaviour
     
     [SerializeField] private CCMovement _ccMovement;
     
-    [SerializeField] private PlayerIdleState _idleState;
+    private PlayerIdleState _idleState;
     
-    [SerializeField] private PlayerMoveState _moveState;
+    private PlayerMoveState _moveState;
     
     public Vector3 MoveInput { get; private set; }
     
@@ -24,6 +22,7 @@ public class PlayerControl : MonoBehaviour
 
     private void Start()
     {
+        _stateMachine.ChangeState(_idleState);      //游戏开始修改为待机状态
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
     }
@@ -42,30 +41,50 @@ public class PlayerControl : MonoBehaviour
         //     weapon.Fire();
         // }
         
-        ReadInput();
-
-        _ccMovement.Movement(MoveInput, JumpInput);
-        _ccMovement.Rotation(LookInput);
+        // ReadInput();
+        //
+        // _ccMovement.Movement(MoveInput, JumpInput);
+        // _ccMovement.Rotation(LookInput);
+        _stateMachine.Update();
     }
 
-    private void ReadInput()
+    // private void ReadInput()
+    // {
+    //     float horizontal = Input.GetAxis("Horizontal");
+    //     float vertical = Input.GetAxis("Vertical");
+    //     
+    //     MoveInput = new Vector3(horizontal, 0f, vertical);
+    //     MoveInput = Vector3.ClampMagnitude(MoveInput, 1f);
+    //     
+    //     JumpInput = Input.GetKeyDown(KeyCode.Space);
+    //     
+    //     float mouseX = Input.GetAxis("Mouse X");
+    //     float mouseY = Input.GetAxis("Mouse Y");
+    //     LookInput = new Vector2(mouseX, mouseY);
+    //
+    //     AttackInput = Input.GetMouseButtonDown(0);
+    // }
+
+    public Vector2 GetMoveInput()
     {
         float horizontal = Input.GetAxis("Horizontal");
         float vertical = Input.GetAxis("Vertical");
-        
-        MoveInput = new Vector3(horizontal, 0f, vertical);
-        MoveInput = Vector3.ClampMagnitude(MoveInput, 1f);
-        
-        JumpInput = Input.GetKeyDown(KeyCode.Space);
-        
-        float mouseX = Input.GetAxis("Mouse X");
-        float mouseY = Input.GetAxis("Mouse Y");
-        LookInput = new Vector2(mouseX, mouseY);
-
-        AttackInput = Input.GetMouseButtonDown(0);
+        return new Vector2(horizontal, vertical).normalized;        //返回归一化后的移动方向
     }
 
-    // public IState IdleState()
-    // {
-    // }
+    public void Move(Vector2 direction)
+    {
+        Vector3 offset = new Vector3(direction.x, 0, direction.y) * _ccMovement.moveSpeed * Time.deltaTime;     //计算本帧位移
+        transform.position += offset;
+    }
+
+    public IState IdleState
+    {
+        get { return _idleState; }
+    }
+
+    public IState MoveState
+    {
+        get { return _moveState; }
+    }
 }
