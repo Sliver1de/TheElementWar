@@ -4,13 +4,13 @@ public class PlayerControl : MonoBehaviour
 {
     [SerializeField] private Weapon weapon;
 
-    [SerializeField] private StateMachine _stateMachine;
-    
     [SerializeField] private CCMovement _ccMovement;
     
     private PlayerIdleState _idleState;
     
     private PlayerMoveState _moveState;
+    
+    private StateMachine _stateMachine;
     
     public Vector3 MoveInput { get; private set; }
     
