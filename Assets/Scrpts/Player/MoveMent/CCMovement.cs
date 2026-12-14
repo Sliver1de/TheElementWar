@@ -49,8 +49,8 @@ public class CCMovement : MonoBehaviour
 
     public void Rotation(Vector2 lookInput)
     {
-        float mouseX = lookInput.x;
-        float mouseY = lookInput.y;
+        float mouseX = lookInput.x * mouseSensitivity;
+        float mouseY = lookInput.y * mouseSensitivity;
 
         transform.Rotate(0, mouseX * mouseSensitivity, 0);
 
