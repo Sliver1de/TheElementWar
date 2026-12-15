@@ -5,6 +5,8 @@ public class PlayerControl : MonoBehaviour
     [SerializeField] private Weapon weapon;
 
     [SerializeField] private CCMovement _ccMovement;
+
+    // public CCMovement movementComponent => _ccMovement;
     
     private PlayerIdleState _idleState;
     
@@ -12,17 +14,17 @@ public class PlayerControl : MonoBehaviour
     
     private StateMachine _stateMachine;
     
-    public Vector3 MoveInput { get; private set; }
-    
-    public bool JumpInput { get; private set; }
-    
-    public Vector2 LookInput { get; private set; }
-
-    public bool AttackInput { get; private set; }
+    // public Vector3 MoveInput { get; private set; }
+    //
+    // public bool JumpInput { get; private set; }
+    //
+    // public Vector2 LookInput { get; private set; }
+    //
+    // public bool AttackInput { get; private set; }
 
     private void Start()
     {
-        _stateMachine.ChangeState(_idleState);      //游戏开始修改为待机状态
+        _stateMachine.Initialize(_idleState);      //游戏开始修改为待机状态
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
     }
@@ -44,7 +46,7 @@ public class PlayerControl : MonoBehaviour
         // ReadInput();
         //
         // _ccMovement.Movement(MoveInput, JumpInput);
-        // _ccMovement.Rotation(LookInput);
+        _ccMovement.Rotation(GetLookInput());
         _stateMachine.Update();
     }
 
@@ -72,10 +74,18 @@ public class PlayerControl : MonoBehaviour
         return new Vector2(horizontal, vertical).normalized;        //返回归一化后的移动方向
     }
 
-    public void Move(Vector2 direction)
+    public Vector2 GetLookInput()
     {
-        Vector3 offset = new Vector3(direction.x, 0, direction.y) * _ccMovement.moveSpeed * Time.deltaTime;     //计算本帧位移
-        transform.position += offset;
+        Vector2 input = new Vector2(Input.GetAxis("Mouse X"), Input.GetAxis("Mouse Y"));
+        return input.normalized;
+    }
+
+    public void Move(Vector2 direction, bool jumpInput)
+    {
+        // Vector3 offset = new Vector3(direction.x, 0, direction.y) * _ccMovement.moveSpeed * Time.deltaTime;     //计算本帧位移
+        // transform.position += offset;
+        Vector3 moveDir = new Vector3(direction.x, 0, direction.y);
+        _ccMovement.Movement(moveDir, jumpInput);
     }
 
     public IState IdleState
