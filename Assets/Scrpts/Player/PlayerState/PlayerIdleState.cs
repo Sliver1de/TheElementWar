@@ -20,8 +20,8 @@ public class PlayerIdleState : IState
 
     public void Execute()
     {
-        Vector3 input = owner.MoveInput;    //获取玩家输入
-        if (input.sqrMagnitude > 0.0f)
+        Vector3 input = owner.GetMoveInput();    //获取玩家输入
+        if (input.sqrMagnitude > 0.01f)
         {
             stateMachine.ChangeState(owner.MoveState);
         }
