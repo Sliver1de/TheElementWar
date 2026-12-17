@@ -6235,7 +6235,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   moveSpeed: 15
   jumpHeight: 1
-  mouseSensitivity: 2
+  mouseSensitivity: 1
 --- !u!143 &1920033439
 CharacterController:
   m_ObjectHideFlags: 0
