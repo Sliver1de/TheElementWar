@@ -80,6 +80,11 @@ public class PlayerControl : MonoBehaviour
         return input.normalized;
     }
 
+    public bool GetJumpInput()
+    {
+        return Input.GetKeyDown(KeyCode.Space);
+    }
+    
     public void Move(Vector2 direction, bool jumpInput)
     {
         // Vector3 offset = new Vector3(direction.x, 0, direction.y) * _ccMovement.moveSpeed * Time.deltaTime;     //计算本帧位移

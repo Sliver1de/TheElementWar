@@ -32,12 +32,14 @@ public class PlayerMoveState : IState
     public void Execute()
     {
         Vector2 input = owner.GetMoveInput();
+        bool jumpInput = owner.GetJumpInput();
+        
         if (input.sqrMagnitude <= 0.01f)     //如果玩家已经没有移动输入
         {
             stateMachine.ChangeState(owner.IdleState);
             return;
         }
-        owner.Move(input,false);  //根据输入方向移动玩家
+        owner.Move(input,jumpInput);  //根据输入方向移动玩家
     }
 
     public void Exit()
